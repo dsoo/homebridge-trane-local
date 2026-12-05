@@ -1,0 +1,52 @@
+{
+  "name": "homebridge-trane-local",
+  "displayName": "Trane Local",
+  "version": "0.1.0",
+  "description": "Local (no cloud) control of Trane XL1050 / XL850 and other Trane Home thermostats over the thermostat's LAN API. Port of the steamloop library used by Home Assistant's Trane Local integration.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/dsoo/homebridge-trane-local#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dsoo/homebridge-trane-local.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dsoo/homebridge-trane-local/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "trane-local": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "config.schema.json",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "engines": {
+    "node": "^20.18.0 || ^22.10.0 || ^24 || ^26",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "trane",
+    "nexia",
+    "xl1050",
+    "xl850",
+    "thermostat",
+    "homekit"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/**/*.test.ts'",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "homebridge": "^2.5.0",
+    "typescript": "^7.0.2"
+  }
+}

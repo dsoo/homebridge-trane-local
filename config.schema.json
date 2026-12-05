@@ -1,0 +1,76 @@
+{
+  "pluginAlias": "TraneLocal",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Local control of Trane Home thermostats (XL1050, XL850 and others) on firmware 5.9 or later. Give each thermostat a fixed IP address on your router. Leave the secret key blank and the plugin will pair on its own: on the thermostat, go to **Menu > Settings > Network > Advanced Setup > Remote Connection > Pair** after Homebridge starts.",
+  "footerDisplay": "Pairing keys are stored in your Homebridge storage folder under `trane-local/`.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Platform Name",
+        "type": "string",
+        "default": "Trane Local",
+        "required": true
+      },
+      "thermostats": {
+        "title": "Thermostats",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "default": "Thermostat",
+              "description": "Used for single-zone systems and as a prefix for unnamed zones."
+            },
+            "host": {
+              "title": "IP Address",
+              "type": "string",
+              "required": true,
+              "format": "hostname",
+              "placeholder": "192.168.1.50"
+            },
+            "port": {
+              "title": "Port",
+              "type": "integer",
+              "placeholder": 7878,
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "secretKey": {
+              "title": "Secret Key (optional)",
+              "type": "string",
+              "description": "Leave blank to pair from Homebridge. Fill in only if you paired with the trane-local CLI."
+            },
+            "holdMode": {
+              "title": "When a temperature is changed from HomeKit",
+              "type": "string",
+              "default": "permanent",
+              "oneOf": [
+                { "title": "Hold permanently", "enum": ["permanent"] },
+                { "title": "Hold until the next schedule period", "enum": ["nextPeriod"] }
+              ]
+            },
+            "exposeHoldSwitch": {
+              "title": "Show a Hold switch (off = follow schedule)",
+              "type": "boolean",
+              "default": true
+            },
+            "exposeFan": {
+              "title": "Show a Fan (on = always on, off = auto)",
+              "type": "boolean",
+              "default": true
+            },
+            "exposeCirculateSwitch": {
+              "title": "Show a Fan Circulate switch",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

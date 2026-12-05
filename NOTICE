@@ -1,0 +1,8 @@
+homebridge-trane-local
+
+This product includes software ported from steamloop
+(https://github.com/hvaclibs/steamloop), licensed under the Apache License,
+Version 2.0. The protocol implementation in src/connection.ts, src/state.ts
+and src/const.ts is a TypeScript translation of steamloop's connection.py,
+models.py and const.py, and src/certs.ts contains the client certificates
+from steamloop's certs.py, unchanged.
